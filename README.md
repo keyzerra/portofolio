@@ -70,7 +70,7 @@ working under the name Keyzerra. Bilingual, light and dark, and fully static.
 | **Fonts** | Outfit and Caveat, self-hosted with `next/font/local` |
 | **Icons** | [Simple Icons](https://simpleicons.org) (CC0) for the tech stack |
 
-No other runtime dependencies.
+No other runtime dependencies. Visitor stats use Vercel Web Analytics through its plain script tag.
 
 ## 🚀 Getting started
 
@@ -123,11 +123,12 @@ scripts/sync-readmes.mjs    the README sync
 | Colours, type, spacing, animation | `app/globals.css` |
 
 <details>
-<summary><b>Before going live</b></summary>
+<summary><b>Deploying</b></summary>
 <br>
 
-- `lib/seo.ts`: `SITE_URL` is `https://keyzerra.com`. Change it if the site is served from another domain.
-- `lib/data.ts`: the LinkedIn link has no URL yet.
+- Live at [keyzerra.com](https://keyzerra.com) on Vercel; every push to `main` redeploys.
+- `lib/seo.ts`: `SITE_URL` is `https://keyzerra.com`. Change it if the site moves to another domain.
+- Visitor stats come from Vercel Web Analytics: no cookies, no extra package. The script is served by Vercel at `/_vercel/insights/script.js`, so it is only added to production builds.
 
 </details>
 

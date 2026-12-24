@@ -31,7 +31,12 @@ export default function RootDocument({
       <head>
         <script dangerouslySetInnerHTML={{ __html: headScript + (headExtra ?? "") }} />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        {/* Vercel Web Analytics: the script is served by Vercel itself, so it only
+            exists on the deployed site and is left out of `next dev`. */}
+        {process.env.NODE_ENV === "production" && <script defer src="/_vercel/insights/script.js" />}
+      </body>
     </html>
   );
 }

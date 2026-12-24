@@ -3661,7 +3661,8 @@ a.repo__action--github:hover {
   background: color-mix(in srgb, var(--inverse-ink) 8%, transparent);
   color: var(--inverse-ink);
   font: inherit;
-  font-size: 0.9375rem;
+  /* 16px minimum: iOS Safari zooms the page into any field set smaller */
+  font-size: 1rem;
   outline: none;
   box-shadow: 0 0 0 0 transparent;
   transition: background-color 0.3s var(--ease), box-shadow 0.3s var(--ease);

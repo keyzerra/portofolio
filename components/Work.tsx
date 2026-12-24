@@ -49,7 +49,13 @@ export default function Work({ lang }: { lang: Lang }) {
               <span className="work-thumb__preview">
                 {project.image ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={project.image} alt="" width={1280} height={800} loading="lazy" />
+                  <img
+                    src={project.image}
+                    alt={dict[lang].project.preview(project.title)}
+                    width={1280}
+                    height={800}
+                    loading="lazy"
+                  />
                 ) : (
                   <span className="work-thumb__empty" aria-hidden="true">
                     <span className="work-thumb__mark" />

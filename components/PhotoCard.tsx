@@ -145,7 +145,7 @@ export default function PhotoCard({ lang }: { lang: Lang }) {
               <span className="about__id-photo" aria-hidden="true">
                 {profile.photo && (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={profile.photo} alt="" width={800} height={1000} loading="lazy" />
+                  <img src={profile.photo} alt={profile.fullName} width={800} height={1000} loading="lazy" />
                 )}
               </span>
               <div className="about__id-who">

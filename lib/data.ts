@@ -209,13 +209,12 @@ export const profile: Profile = {
   facts: [
     { label: { en: "Based in", id: "Berbasis di" }, value: { en: "Garut, Indonesia", id: "Garut, Indonesia" }, flag: "id" },
   ],
-  // LinkedIn has no URL yet; the icon renders as a non-link placeholder.
   socials: [
     { label: "GitHub", icon: "github", href: "https://github.com/keyzerra" },
     { label: "Instagram", icon: "instagram", href: "https://www.instagram.com/keyzakyy" },
     { label: "Facebook", icon: "facebook", href: "https://www.facebook.com/iyokeyza" },
     { label: "X", icon: "x", href: "https://x.com/keyyzaky" },
-    { label: "LinkedIn", icon: "linkedin" },
+    { label: "LinkedIn", icon: "linkedin", href: "https://www.linkedin.com/in/keyzerra/" },
   ],
   card: {
     phone: { display: "+62 851-6666-4226", href: "tel:+6285166664226" },

@@ -1,0 +1,193 @@
+<!-- README of https://github.com/keyzakyy-dev/sistem-donasi-penggalangan-dana (main), synced by scripts/sync-readmes.mjs. Do not edit by hand. -->
+<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">PeduliBersama: Sistem Donasi &amp; Penggalangan Dana Sosial (Crowdfunding)</h1><a id="user-content-pedulibersama-sistem-donasi--penggalangan-dana-sosial-crowdfunding" class="anchor" aria-label="Permalink: PeduliBersama: Sistem Donasi &amp; Penggalangan Dana Sosial (Crowdfunding)" href="#user-content-pedulibersama-sistem-donasi--penggalangan-dana-sosial-crowdfunding"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Proyek Tugas Besar Praktikum Pemrograman Web <strong>Kelompok 5</strong> (Kategori 14: Sistem Donasi &amp; Penggalangan Dana Sosial / Crowdfunding).</p>
+<p dir="auto">Platform ini memungkinkan pengelola (Admin) membuat dan mengelola kampanye galang dana sosial, memverifikasi donasi masuk, serta melaporkan penyaluran dana melalui fitur Kabar Terbaru. Donatur dapat menelusuri kampanye, mengirimkan donasi (termasuk opsi Anonim dan pesan dukungan), serta memantau perkembangan dana terkumpul dan riwayat donasinya secara transparan.</p>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Fitur Utama (Fase 1 - Fitur Wajib Minimum)</h2><a id="user-content-fitur-utama-fase-1---fitur-wajib-minimum" class="anchor" aria-label="Permalink: Fitur Utama (Fase 1 - Fitur Wajib Minimum)" href="#user-content-fitur-utama-fase-1---fitur-wajib-minimum"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li><strong>Autentikasi &amp; Otorisasi Berbasis Peran:</strong> Pendaftaran akun Donatur (<code>/daftar</code>), masuk akun Admin/Donatur (<code>/masuk</code>), keluar akun, sesi HTTP-only JWT (<code>jose</code>) + hashing <code>bcryptjs</code>, serta proteksi rute melalui <code>src/middleware.ts</code> dan verifikasi sisi server pada setiap API Route.</li>
+<li><strong>CRUD Kampanye Donasi (Admin):</strong> Tambah, lihat, ubah, dan hapus kampanye (judul, deskripsi cerita, kategori, target dana, batas waktu penggalangan, dan unggah gambar sampul JPG/PNG/WebP maksimal 2 MB).</li>
+<li><strong>Beranda &amp; Detail Kampanye Publik:</strong> Daftar kampanye dengan pencarian judul dan filter kategori, detail cerita kampanye, tab Kabar Terbaru, dan tab Pesan Dukungan (menjaga privasi donatur anonim).</li>
+<li><strong>Form Pengiriman Donasi (Donatur):</strong> Pilihan nominal cepat atau manual (minimal Rp 10.000), opsi tampilkan sebagai Anonim, dan pesan dukungan. Validasi batas waktu kampanye di sisi server.</li>
+<li><strong>Verifikasi Status Donasi (Admin):</strong> Panel verifikasi untuk mengubah status donasi dari <code>MENUNGGU_VERIFIKASI</code> menjadi <code>TERVERIFIKASI</code> atau <code>DITOLAK</code>.</li>
+<li><strong>Perhitungan Otomatis Total Dana &amp; Progress Bar:</strong> Akumulasi dana terkumpul dan persentase target pada setiap kampanye dihitung otomatis dari donasi berstatus <code>TERVERIFIKASI</code>.</li>
+<li><strong>Fitur Kabar Terbaru (Update Penyaluran Dana):</strong> CRUD laporan penggunaan dana oleh Admin per kampanye yang langsung tampil kronologis di halaman detail kampanye.</li>
+<li><strong>Riwayat Donasi Saya &amp; Dashboard Ringkasan Admin:</strong> Ringkasan transaksi pribadi di <code>/donasi-saya</code> serta statistik dan antrean verifikasi di <code>/admin</code>.</li>
+</ul>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Tech Stack</h2><a id="user-content-tech-stack" class="anchor" aria-label="Permalink: Tech Stack" href="#user-content-tech-stack"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li><strong>Framework:</strong> Next.js 15 (App Router) + TypeScript (<code>strict: true</code>)</li>
+<li><strong>Basis Data &amp; ORM:</strong> MySQL + Prisma ORM 6</li>
+<li><strong>Autentikasi:</strong> <code>jose</code> (JWT HS256) + HTTP-only Cookie + <code>bcryptjs</code></li>
+<li><strong>Validasi:</strong> Zod + React Hook Form (<code>@hookform/resolvers</code>) di sisi client &amp; server</li>
+<li><strong>UI &amp; Styling:</strong> Tailwind CSS v4 + <code>shadcn/ui</code> + <code>lucide-react</code> + <code>sonner</code> + <code>lenis</code> (smooth scroll)</li>
+<li><strong>Unggahan Gambar:</strong> Penyimpanan lokal <code>uploads/</code> disajikan aman melalui <code>/api/unggahan/[namaFile]</code></li>
+</ul>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Skema Basis Data MySQL</h2><a id="user-content-skema-basis-data-mysql" class="anchor" aria-label="Permalink: Skema Basis Data MySQL" href="#user-content-skema-basis-data-mysql"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Struktur database terdiri dari 4 tabel relasional dengan <code>PRIMARY KEY</code> dan <code>FOREIGN KEY</code>:</p>
+<ol dir="auto">
+<li><code>pengguna</code> (Admin &amp; Donatur)</li>
+<li><code>kampanye</code> (<code>id_admin</code> -&gt; <code>pengguna.id</code>)</li>
+<li><code>donasi</code> (<code>id_kampanye</code> -&gt; <code>kampanye.id</code>, <code>id_pengguna</code> -&gt; <code>pengguna.id</code>)</li>
+<li><code>kabar_kampanye</code> (<code>id_kampanye</code> -&gt; <code>kampanye.id</code>, <code>id_admin</code> -&gt; <code>pengguna.id</code>)</li>
+</ol>
+<p dir="auto">File SQL dan migrasi untuk pengumpulan tersedia di:</p>
+<ul dir="auto">
+<li><code>database/skema_donasi.sql</code> (skema SQL mandiri siap import phpMyAdmin / MySQL CLI)</li>
+<li><code>prisma/schema.prisma</code> dan <code>prisma/migrations/</code></li>
+</ul>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Panduan Instalasi Lokal (XAMPP / Laragon / MySQL)</h2><a id="user-content-panduan-instalasi-lokal-xampp--laragon--mysql" class="anchor" aria-label="Permalink: Panduan Instalasi Lokal (XAMPP / Laragon / MySQL)" href="#user-content-panduan-instalasi-lokal-xampp--laragon--mysql"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">1. Prasyarat</h3><a id="user-content-1-prasyarat" class="anchor" aria-label="Permalink: 1. Prasyarat" href="#user-content-1-prasyarat"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li>Node.js v20+ (disarankan LTS / v24)</li>
+<li>MySQL Server aktif (XAMPP, Laragon, atau MariaDB/MySQL service)</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">2. Clone &amp; Pasang Dependensi</h3><a id="user-content-2-clone--pasang-dependensi" class="anchor" aria-label="Permalink: 2. Clone &amp; Pasang Dependensi" href="#user-content-2-clone--pasang-dependensi"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="git clone &lt;url-repositori-github&gt;
+cd &lt;nama-folder-proyek&gt;
+npm install"><pre>git clone <span class="pl-k">&lt;</span>url-repositori-github<span class="pl-k">&gt;</span>
+<span class="pl-c1">cd</span> <span class="pl-k">&lt;</span>nama-folder-proyek<span class="pl-k">&gt;</span>
+npm install</pre></div>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">3. Konfigurasi Variabel Lingkungan</h3><a id="user-content-3-konfigurasi-variabel-lingkungan" class="anchor" aria-label="Permalink: 3. Konfigurasi Variabel Lingkungan" href="#user-content-3-konfigurasi-variabel-lingkungan"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Salin <code>.env.example</code> menjadi <code>.env</code>:</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="cp .env.example .env"><pre>cp .env.example .env</pre></div>
+<p dir="auto">Sesuaikan nilai pada <code>.env</code>:</p>
+<div class="highlight highlight-source-dotenv notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="DATABASE_URL=&quot;mysql://root:@localhost:3306/db_donasi_kelompok5&quot;
+RAHASIA_JWT=&quot;ganti-dengan-string-acak-minimal-32-karakter&quot;
+URL_APLIKASI=&quot;http://localhost:3000&quot;"><pre><span class="pl-v">DATABASE_URL</span><span class="pl-k">=</span><span class="pl-s"><span class="pl-pds">"</span>mysql://root:@localhost:3306/db_donasi_kelompok5<span class="pl-pds">"</span></span>
+<span class="pl-v">RAHASIA_JWT</span><span class="pl-k">=</span><span class="pl-s"><span class="pl-pds">"</span>ganti-dengan-string-acak-minimal-32-karakter<span class="pl-pds">"</span></span>
+<span class="pl-v">URL_APLIKASI</span><span class="pl-k">=</span><span class="pl-s"><span class="pl-pds">"</span>http://localhost:3000<span class="pl-pds">"</span></span></pre></div>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">4. Buat Database, Jalankan Migrasi, &amp; Isi Data Awal (Seed)</h3><a id="user-content-4-buat-database-jalankan-migrasi--isi-data-awal-seed" class="anchor" aria-label="Permalink: 4. Buat Database, Jalankan Migrasi, &amp; Isi Data Awal (Seed)" href="#user-content-4-buat-database-jalankan-migrasi--isi-data-awal-seed"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Buat database <code>db_donasi_kelompok5</code> di MySQL (atau import <code>database/skema_donasi.sql</code>), lalu jalankan:</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="npx prisma generate
+npm run db:deploy
+npm run db:seed"><pre>npx prisma generate
+npm run db:deploy
+npm run db:seed</pre></div>
+<p dir="auto"><em>(Perintah <code>npm run db:seed</code> juga otomatis menyalin 4 gambar sampul awal dari <code>prisma/aset-awal/</code> ke folder <code>uploads/</code>.)</em></p>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">5. Jalankan Server Pengembangan</h3><a id="user-content-5-jalankan-server-pengembangan" class="anchor" aria-label="Permalink: 5. Jalankan Server Pengembangan" href="#user-content-5-jalankan-server-pengembangan"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="npm run dev"><pre>npm run dev</pre></div>
+<p dir="auto">Buka <code>http://localhost:3000</code> di browser.</p>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">Akun Demo Bawaan (Hasil Seeding)</h3><a id="user-content-akun-demo-bawaan-hasil-seeding" class="anchor" aria-label="Permalink: Akun Demo Bawaan (Hasil Seeding)" href="#user-content-akun-demo-bawaan-hasil-seeding"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th align="left">Peran</th>
+<th align="left">Email</th>
+<th align="left">Kata Sandi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>Admin Pengelola</strong></td>
+<td align="left"><code>admin@donasi.local</code></td>
+<td align="left"><code>Admin123!</code></td>
+</tr>
+<tr>
+<td align="left"><strong>Donatur 1</strong></td>
+<td align="left"><code>budi@donasi.local</code></td>
+<td align="left"><code>Donatur123!</code></td>
+</tr>
+<tr>
+<td align="left"><strong>Donatur 2</strong></td>
+<td align="left"><code>siti@donasi.local</code></td>
+<td align="left"><code>Donatur123!</code></td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Panduan Deployment: VPS Manual (PM2 + MySQL) + Cloudflare Tunnel</h2><a id="user-content-panduan-deployment-vps-manual-pm2--mysql--cloudflare-tunnel" class="anchor" aria-label="Permalink: Panduan Deployment: VPS Manual (PM2 + MySQL) + Cloudflare Tunnel" href="#user-content-panduan-deployment-vps-manual-pm2--mysql--cloudflare-tunnel"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">1. Persiapan Server VPS (Ubuntu)</h3><a id="user-content-1-persiapan-server-vps-ubuntu" class="anchor" aria-label="Permalink: 1. Persiapan Server VPS (Ubuntu)" href="#user-content-1-persiapan-server-vps-ubuntu"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li>Pasang Node.js LTS, MySQL Server, PM2 (<code>npm i -g pm2</code>), dan <code>cloudflared</code>.</li>
+<li>Jika RAM VPS &lt;= 2 GB, tambahkan swap file 2 GB agar proses <code>npm run build</code> berjalan stabil.</li>
+<li>Pastikan port <code>3306</code> hanya mendengarkan <code>127.0.0.1</code> dan tidak dibuka ke publik.</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">2. Siapkan Database MySQL di VPS</h3><a id="user-content-2-siapkan-database-mysql-di-vps" class="anchor" aria-label="Permalink: 2. Siapkan Database MySQL di VPS" href="#user-content-2-siapkan-database-mysql-di-vps"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<div class="highlight highlight-source-sql notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="CREATE DATABASE db_donasi_kelompok5 CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE USER 'pengguna_donasi'@'localhost' IDENTIFIED BY 'kata_sandi_kuat';
+GRANT ALL PRIVILEGES ON db_donasi_kelompok5.* TO 'pengguna_donasi'@'localhost';
+FLUSH PRIVILEGES;"><pre><span class="pl-k">CREATE</span> <span class="pl-k">DATABASE</span> <span class="pl-en">db_donasi_kelompok5</span> CHARACTER <span class="pl-k">SET</span> utf8mb4 COLLATE utf8mb4_unicode_ci;
+<span class="pl-k">CREATE</span> <span class="pl-k">USER</span> '<span class="pl-en">pengguna_donasi</span>'@<span class="pl-s"><span class="pl-pds">'</span>localhost<span class="pl-pds">'</span></span> IDENTIFIED BY <span class="pl-s"><span class="pl-pds">'</span>kata_sandi_kuat<span class="pl-pds">'</span></span>;
+<span class="pl-k">GRANT</span> ALL PRIVILEGES <span class="pl-k">ON</span> db_donasi_kelompok5.<span class="pl-k">*</span> TO <span class="pl-s"><span class="pl-pds">'</span>pengguna_donasi<span class="pl-pds">'</span></span>@<span class="pl-s"><span class="pl-pds">'</span>localhost<span class="pl-pds">'</span></span>;
+FLUSH PRIVILEGES;</pre></div>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">3. Build &amp; Jalankan Aplikasi dengan PM2</h3><a id="user-content-3-build--jalankan-aplikasi-dengan-pm2" class="anchor" aria-label="Permalink: 3. Build &amp; Jalankan Aplikasi dengan PM2" href="#user-content-3-build--jalankan-aplikasi-dengan-pm2"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="git clone &lt;url-repositori-github&gt; /var/www/pedulibersama
+cd /var/www/pedulibersama
+cp .env.example .env
+# Edit .env: arahkan DATABASE_URL ke user MySQL VPS, isi RAHASIA_JWT acak &gt;= 32 karakter,
+# dan set URL_APLIKASI=&quot;https://domain-anda.com&quot;
+
+npm install
+npx prisma generate
+npm run db:deploy
+npm run db:seed
+npm run build
+
+pm2 start npm --name &quot;pedulibersama&quot; -- start
+pm2 save
+pm2 startup"><pre>git clone <span class="pl-k">&lt;</span>url-repositori-github<span class="pl-k">&gt;</span> /var/www/pedulibersama
+<span class="pl-c1">cd</span> /var/www/pedulibersama
+cp .env.example .env
+<span class="pl-c"><span class="pl-c">#</span> Edit .env: arahkan DATABASE_URL ke user MySQL VPS, isi RAHASIA_JWT acak &gt;= 32 karakter,</span>
+<span class="pl-c"><span class="pl-c">#</span> dan set URL_APLIKASI="https://domain-anda.com"</span>
+
+npm install
+npx prisma generate
+npm run db:deploy
+npm run db:seed
+npm run build
+
+pm2 start npm --name <span class="pl-s"><span class="pl-pds">"</span>pedulibersama<span class="pl-pds">"</span></span> -- start
+pm2 save
+pm2 startup</pre></div>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">4. Hubungkan dengan Cloudflare Tunnel (<code>cloudflared</code>)</h3><a id="user-content-4-hubungkan-dengan-cloudflare-tunnel-cloudflared" class="anchor" aria-label="Permalink: 4. Hubungkan dengan Cloudflare Tunnel (cloudflared)" href="#user-content-4-hubungkan-dengan-cloudflare-tunnel-cloudflared"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li>Buat tunnel melalui dashboard Cloudflare Zero Trust (<code>Networks -&gt; Tunnels</code>).</li>
+<li>Pasang layanan <code>cloudflared</code> di VPS sesuai token tunnel dari Cloudflare.</li>
+<li>Tambahkan <strong>Public Hostname</strong> (misal <code>donasi.domainanda.com</code>) mengarah ke Service <code>HTTP</code> -&gt; <code>localhost:3000</code>.</li>
+<li>HTTPS otomatis aktif dan seluruh gambar unggahan di folder <code>uploads/</code> langsung disajikan lewat <code>/api/unggahan/[namaFile]</code> tanpa perlu konfigurasi Nginx tambahan.</li>
+</ul>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Perintah Penting</h2><a id="user-content-perintah-penting" class="anchor" aria-label="Permalink: Perintah Penting" href="#user-content-perintah-penting"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th align="left">Perintah</th>
+<th align="left">Keterangan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>npm run dev</code></td>
+<td align="left">Menjalankan server pengembangan lokal</td>
+</tr>
+<tr>
+<td align="left"><code>npm run cek-tipe</code></td>
+<td align="left">Memeriksa tipe TypeScript (<code>tsc --noEmit</code>)</td>
+</tr>
+<tr>
+<td align="left"><code>npm run build</code></td>
+<td align="left">Membangun bundle produksi Next.js</td>
+</tr>
+<tr>
+<td align="left"><code>npm run start</code></td>
+<td align="left">Menjalankan server produksi di port 3000</td>
+</tr>
+<tr>
+<td align="left"><code>npm run db:deploy</code></td>
+<td align="left">Menerapkan migrasi SQL Prisma ke MySQL</td>
+</tr>
+<tr>
+<td align="left"><code>npm run db:seed</code></td>
+<td align="left">Mengisi data akun, kampanye, donasi, dan kabar contoh</td>
+</tr>
+<tr>
+<td align="left"><code>npm run db:studio</code></td>
+<td align="left">Membuka antarmuka Prisma Studio</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>

@@ -10,13 +10,13 @@ const path: Record<Lang, string> = { en: "/", id: "/id/" };
 const copy: Record<Lang, { title: string; description: string; ogDescription: string; locale: string }> = {
   en: {
     title: "Keyzerra | Frontend Developer",
-    description: `${profile.fullName} (Keyzerra), frontend developer and Informatics student from Garut, Indonesia, focused on UI design and web animation. Open for freelance work.`,
+    description: `${profile.fullName} (Keyzerra), frontend developer from Garut, Indonesia, focused on UI design and web animation. Open for freelance work.`,
     ogDescription: "Fast, considered interfaces. Selected work, stack, and contact.",
     locale: "en_US",
   },
   id: {
     title: "Keyzerra | Frontend Developer",
-    description: `${profile.fullName} (Keyzerra), frontend developer dan mahasiswa Teknik Informatika asal Garut yang fokus pada desain UI dan animasi web. Terbuka untuk freelance.`,
+    description: `${profile.fullName} (Keyzerra), frontend developer asal Garut yang fokus pada desain UI dan animasi web. Terbuka untuk proyek freelance.`,
     ogDescription: "Antarmuka yang cepat dan matang. Karya pilihan, teknologi, dan kontak.",
     locale: "id_ID",
   },

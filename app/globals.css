@@ -2469,24 +2469,24 @@ a.repo__action--github:hover {
   letter-spacing: -0.01em;
 }
 
-.markdown-body h1.heading-element {
+.markdown-body .md-h1.heading-element {
   font-size: 1.5rem;
 }
 
-.markdown-body :is(h1, h2).heading-element {
+.markdown-body :is(.md-h1, .md-h2).heading-element {
   padding-bottom: 0.5rem;
   border-bottom: 1px solid var(--line);
 }
 
-.markdown-body h2.heading-element {
+.markdown-body .md-h2.heading-element {
   font-size: 1.25rem;
 }
 
-.markdown-body h3.heading-element {
+.markdown-body .md-h3.heading-element {
   font-size: 1.0625rem;
 }
 
-.markdown-body :is(h4, h5, h6).heading-element {
+.markdown-body :is(.md-h4, .md-h5, .md-h6).heading-element {
   font-size: 0.9375rem;
 }
 
@@ -2663,15 +2663,15 @@ a.repo__action--github:hover {
     font-size: 0.875rem;
   }
 
-  .markdown-body h1.heading-element {
+  .markdown-body .md-h1.heading-element {
     font-size: 1.25rem;
   }
 
-  .markdown-body h2.heading-element {
+  .markdown-body .md-h2.heading-element {
     font-size: 1.0625rem;
   }
 
-  .markdown-body h3.heading-element {
+  .markdown-body .md-h3.heading-element {
     font-size: 0.9375rem;
   }
 

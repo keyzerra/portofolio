@@ -1,0 +1,398 @@
+<!-- README of https://github.com/keyzerra/9FlowGo (main), synced by scripts/sync-readmes.mjs. Do not edit by hand. -->
+<div align="center" dir="auto">
+<a target="_blank" rel="noopener noreferrer" href="https://github.com/keyzerra/9FlowGo/blob/main/docs/images/logo.gif"><img src="https://raw.githubusercontent.com/keyzerra/9FlowGo/main/docs/images/logo.gif" width="128" height="128" alt="9FlowGo logo" data-animated-image="" style="max-width: 100%; height: auto; max-height: 128px;"></a>
+<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">9FlowGo</h1><a id="user-content-9flowgo" class="anchor" aria-label="Permalink: 9FlowGo" href="#user-content-9flowgo"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto"><strong>High Performance AI Routing Infrastructure</strong></p>
+<p dir="auto">A self-hosted AI gateway and LLM router in one Go binary. Connect Claude Code, Codex, Cursor, Cline and any OpenAI-compatible app to over 90 AI providers through one local address, with automatic fallback and a web dashboard.</p>
+<p dir="auto"><a href="https://github.com/keyzerra/9FlowGo/releases/latest"><img src="https://camo.githubusercontent.com/3bebf3cfd95e9e685aeaf3023946daf5c431bffe09915ed1d28ee7a9e9ae5036/68747470733a2f2f696d672e736869656c64732e696f2f6769746875622f762f72656c656173652f6b65797a657272612f39466c6f77476f3f6c6162656c3d72656c6561736526636f6c6f723d326637613537" alt="Latest release" data-canonical-src="https://img.shields.io/github/v/release/keyzerra/9FlowGo?label=release&amp;color=2f7a57" style="max-width: 100%;"></a>
+<a href="https://github.com/keyzerra/9FlowGo/blob/main/LICENSE"><img src="https://camo.githubusercontent.com/631d1642702d695759d4502e2b4b07e6f8a9bf82d93cdcadf476ac772541a5f9/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f6c6963656e73652d4d49542d326637613537" alt="License: MIT" data-canonical-src="https://img.shields.io/badge/license-MIT-2f7a57" style="max-width: 100%;"></a>
+<a href="https://github.com/keyzerra/9FlowGo/blob/main/go.mod"><img src="https://camo.githubusercontent.com/90d06d3cd6efb5ee9943f61511ea495c36d3592751b6b70dd71ce33b0e6c9ede/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f476f2d312e32372532422d3266376135373f6c6f676f3d676f266c6f676f436f6c6f723d7768697465" alt="Go 1.27+" data-canonical-src="https://img.shields.io/badge/Go-1.27%2B-2f7a57?logo=go&amp;logoColor=white" style="max-width: 100%;"></a>
+<a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/bbe7f999a35a094fe4c1c5a3fc1f23a21aeb7583d57b477e03076682a74049c7/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f4c696e757825323025433225423725323057696e646f77732d316433633361"><img src="https://camo.githubusercontent.com/bbe7f999a35a094fe4c1c5a3fc1f23a21aeb7583d57b477e03076682a74049c7/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f4c696e757825323025433225423725323057696e646f77732d316433633361" alt="Linux, Windows" data-canonical-src="https://img.shields.io/badge/Linux%20%C2%B7%20Windows-1d3c3a" style="max-width: 100%;"></a>
+<a href="https://saweria.co/keyzerra" rel="nofollow"><img src="https://camo.githubusercontent.com/4d510a8dd8515dc1249d4603d285cfe1843e93f8f7dd0ad43e26a044b17b8cdc/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f737570706f72742d536177657269612d316433633361" alt="Support on Saweria" data-canonical-src="https://img.shields.io/badge/support-Saweria-1d3c3a" style="max-width: 100%;"></a></p>
+<p dir="auto"><a href="#user-content-quick-start">Quick start</a> · <a href="#user-content-providers">Providers</a> · <a href="#user-content-benchmark">Benchmark</a> · <a href="#user-content-configuration">Configuration</a> · <a href="#user-content-faq">FAQ</a> · <a href="https://github.com/keyzerra/9FlowGo/blob/main/CHANGELOG.md">Changelog</a> · <a href="https://github.com/keyzerra/9FlowGo/blob/main/README.id.md">Bahasa Indonesia</a></p>
+<p dir="auto"><a href="https://github.com/keyzerra/9FlowGo/blob/main/docs/analisis-domain.md">Domain analysis</a> · <a href="https://github.com/keyzerra/9FlowGo/blob/main/docs/arsitektur-hexagonal.md">Hexagonal architecture</a> · <a href="https://github.com/keyzerra/9FlowGo/blob/main/docs/refactoring-golang.md">Refactoring to Go</a> (in Indonesian)</p>
+<a target="_blank" rel="noopener noreferrer" href="https://github.com/keyzerra/9FlowGo/blob/main/docs/images/usage.gif"><img src="https://raw.githubusercontent.com/keyzerra/9FlowGo/main/docs/images/usage.gif" width="860" alt="The Usage page: request totals and a live map of the providers at work" data-animated-image="" style="max-width: 100%;"></a>
+</div>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Why 9FlowGo</h2><a id="user-content-why-9flowgo" class="anchor" aria-label="Permalink: Why 9FlowGo" href="#user-content-why-9flowgo"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Coding agents and AI apps each want their own provider, format and key. 9FlowGo sits between them. Point your tools at one address, and it chooses the provider and account, translates the request, and moves to a backup when one fails or reaches its limit.</p>
+<p dir="auto"><a target="_blank" rel="noopener noreferrer" href="https://github.com/keyzerra/9FlowGo/blob/main/docs/images/flow.svg"><img src="https://raw.githubusercontent.com/keyzerra/9FlowGo/main/docs/images/flow.svg" width="860" alt="Claude Code, Codex, Cline and any OpenAI app send their requests to 9FlowGo: one address, one key. It uses account 1 of Provider A, moves to account 2 when the first reaches its limit, then to Provider B. Your own endpoint can be a backup too." style="max-width: 100%;"></a></p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Features</h2><a id="user-content-features" class="anchor" aria-label="Permalink: Features" href="#user-content-features"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li><strong>Any client, any provider.</strong> OpenAI Chat Completions, OpenAI Responses, Anthropic Messages and Google Gemini are translated into each other, with streaming, tool calls, images and reasoning.</li>
+<li><strong>Over 90 providers.</strong> Sign in with an account, paste an API key, use a free tier, or add your own OpenAI- or Anthropic-compatible endpoint.</li>
+<li><strong>Automatic failover.</strong> Use several accounts per provider, with a separate cooldown for each model.</li>
+<li><strong>Combos.</strong> Put models behind one name: try them in order, take turns, let a small model choose, or merge several answers.</li>
+<li><strong>Setup for 28 coding tools.</strong> Configured from the dashboard, or with a guide. <a href="#user-content-works-with">See the list</a>.</li>
+<li><strong>Installs them too.</strong> 19 coding tools and <a href="https://github.com/odysseus-dev/odysseus">Odysseus</a> are one click away, or one command: no Node.js to set up and no administrator rights. Update and remove them in the same place.</li>
+<li><strong>Usage and quota.</strong> Requests, tokens, estimated cost, a live provider map, and the quota each account has left.</li>
+<li><strong>Token Saver.</strong> Shortens tool output and prompts before they are sent.</li>
+<li><strong>Prompt Injection.</strong> Give a model your own instructions and use it under a new name, or add them to every request.</li>
+<li><strong>More than chat.</strong> Images, speech, transcription, video, embeddings, web search and web fetch.</li>
+<li><strong>Made to share.</strong> API keys with model limits and budgets, password, OIDC or SAML sign-in, a page where key holders see their own usage and limits, proxy pools, and public access through Cloudflare Tunnel or Tailscale.</li>
+<li><strong>Comfortable everywhere.</strong> 35 languages, light and dark, on phone, tablet and desktop.</li>
+</ul>
+<markdown-accessiblity-table><table>
+  <tbody><tr>
+    <td width="50%"><a target="_blank" rel="noopener noreferrer" href="https://github.com/keyzerra/9FlowGo/blob/main/docs/images/providers.gif"><img src="https://raw.githubusercontent.com/keyzerra/9FlowGo/main/docs/images/providers.gif" alt="The Providers page" data-animated-image="" style="max-width: 100%;"></a></td>
+    <td width="50%"><a target="_blank" rel="noopener noreferrer" href="https://github.com/keyzerra/9FlowGo/blob/main/docs/images/quota.gif"><img src="https://raw.githubusercontent.com/keyzerra/9FlowGo/main/docs/images/quota.gif" alt="The Quota Tracker page" data-animated-image="" style="max-width: 100%;"></a></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Providers: the ones in use, and a catalog of the rest</sub></td>
+    <td align="center"><sub>Quota Tracker: what each account has left</sub></td>
+  </tr>
+</tbody></table></markdown-accessiblity-table>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Providers</h2><a id="user-content-providers" class="anchor" aria-label="Permalink: Providers" href="#user-content-providers"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Over 90 are built in. Some of them:</p>
+<p dir="auto"><a target="_blank" rel="noopener noreferrer" href="https://github.com/keyzerra/9FlowGo/blob/main/docs/images/providers.svg"><img src="https://raw.githubusercontent.com/keyzerra/9FlowGo/main/docs/images/providers.svg" width="860" alt="Accounts and plans: Claude Code, OpenAI Codex, GitHub Copilot, Cursor, Kiro, Antigravity, xAI Grok, Kimi, Z.ai GLM, Qoder. API keys and free tiers: OpenAI, Anthropic, Gemini, DeepSeek, OpenRouter, Groq, Mistral, NVIDIA NIM, Cloudflare, Azure OpenAI, AWS Bedrock, Vertex AI, Together AI, Vercel AI, Alibaba, Cohere, Perplexity, MiniMax, Ollama, SiliconFlow. Images, speech and the web: ElevenLabs, Google TTS, Fish Audio, Black Forest Labs, Stability AI, Fal.ai, Runway, Firecrawl, Jina AI, Brave Search." style="max-width: 100%;"></a></p>
+<p dir="auto">Not on the list? Add any OpenAI- or Anthropic-compatible endpoint with its address and key. Names and logos belong to their owners; 9FlowGo is not affiliated with them.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Works with</h2><a id="user-content-works-with" class="anchor" aria-label="Permalink: Works with" href="#user-content-works-with"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Claude Code, OpenAI Codex, Cursor, Cline, GitHub Copilot, OpenCode, Kilo Code, Roo Code, Continue, Factory Droid, Qwen Code, Grok Build, Devin CLI, Antigravity, Kiro, Claude Cowork, Odysseus, Crush, ForgeCode, Hermes Agent, OpenClaw, DeepSeek TUI, OpenDesign, CodeWhale, Smelt, jcode, Pi, Oh My Pi.</p>
+<p dir="auto">Any other app that lets you set an OpenAI, Anthropic or Gemini address works too. Amp CLI can be installed from 9FlowGo, but it only works with an Amp account.</p>
+<details>
+<summary>Installing tools from 9FlowGo</summary>
+<p dir="auto">Open a tool in <strong>CLI Tools</strong> and press <strong>Install</strong>, or use the terminal, also while 9FlowGo is not running:</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="9flow-go tools                  # choose from a menu
+9flow-go tools install claude
+9flow-go tools update           # everything 9FlowGo installed
+9flow-go tools remove claude    # add --data to delete its settings and conversations too"><pre>9flow-go tools                  <span class="pl-c"><span class="pl-c">#</span> choose from a menu</span>
+9flow-go tools install claude
+9flow-go tools update           <span class="pl-c"><span class="pl-c">#</span> everything 9FlowGo installed</span>
+9flow-go tools remove claude    <span class="pl-c"><span class="pl-c">#</span> add --data to delete its settings and conversations too</span></pre></div>
+<ul dir="auto">
+<li>The programs come from their makers: npm, GitHub releases, or the project's own installer.</li>
+<li>They go to <code>~/.9flow-go/tools</code>, and their commands work in every new terminal. Hermes Agent and Odysseus have folders of their own, and Odysseus is installed from the dashboard and needs Python 3.11 or later.</li>
+<li>Settings and conversations stay where each tool keeps them. If you remove 9FlowGo together with its data, the programs in its folder go too.</li>
+<li>A tool you installed yourself is never touched.</li>
+<li>It works on the computer 9FlowGo runs on, not from another device and not in a container.</li>
+</ul>
+</details>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Benchmark</h2><a id="user-content-benchmark" class="anchor" aria-label="Permalink: Benchmark" href="#user-content-benchmark"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">9FlowGo is a rewrite of <a href="https://github.com/decolua/9router">9Router</a> in Go. Same computer, same requests, same simulated provider, median of three rounds:</p>
+<p dir="auto"><a target="_blank" rel="noopener noreferrer" href="https://github.com/keyzerra/9FlowGo/blob/main/docs/images/benchmark.svg"><img src="https://raw.githubusercontent.com/keyzerra/9FlowGo/main/docs/images/benchmark.svg" width="860" alt="9Router and 9FlowGo. Start-up: 335 ms and 17 ms. Memory, idle: 144 MB and 48 MB. Memory after load: 626 MB and 123 MB. Chat with 64 requests at a time: 619 and 2,671 requests per second." style="max-width: 100%;"></a></p>
+<p dir="auto">The gain is in memory and in serving many requests at once. For one person sending one request at a time, the model's own answering time decides, and dashboard pages open equally fast in both.</p>
+<p dir="auto"><strong><a href="https://github.com/keyzerra/9FlowGo/blob/main/docs/benchmark.md">Full results, method, and where 9Router is ahead →</a></strong></p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Quick start</h2><a id="user-content-quick-start" class="anchor" aria-label="Permalink: Quick start" href="#user-content-quick-start"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">1. Install</h3><a id="user-content-1-install" class="anchor" aria-label="Permalink: 1. Install" href="#user-content-1-install"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto"><strong>Linux</strong></p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="curl -fsSL https://raw.githubusercontent.com/keyzerra/9FlowGo/main/install.sh | sh"><pre>curl -fsSL https://raw.githubusercontent.com/keyzerra/9FlowGo/main/install.sh <span class="pl-k">|</span> sh</pre></div>
+<p dir="auto"><strong>Windows</strong>, in PowerShell</p>
+<div class="highlight highlight-source-powershell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="irm https://raw.githubusercontent.com/keyzerra/9FlowGo/main/install.ps1 | iex"><pre>irm https:<span class="pl-k">//</span><span class="pl-c1">raw.githubusercontent.com</span><span class="pl-k">/</span>keyzerra<span class="pl-k">/</span>9FlowGo<span class="pl-k">/</span>main<span class="pl-k">/</span>install.ps1 <span class="pl-k">|</span> iex</pre></div>
+<p dir="auto"><strong>Docker</strong></p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="docker run -d --name 9flow-go -p 127.0.0.1:20128:20128 -v 9flow-go-data:/app/data \
+  -e INITIAL_PASSWORD=choose-your-own ghcr.io/keyzerra/9flowgo:latest"><pre>docker run -d --name 9flow-go -p 127.0.0.1:20128:20128 -v 9flow-go-data:/app/data \
+  -e INITIAL_PASSWORD=choose-your-own ghcr.io/keyzerra/9flowgo:latest</pre></div>
+<p dir="auto">Open <a href="http://127.0.0.1:20128" rel="nofollow">http://127.0.0.1:20128</a> and continue with <a href="#user-content-3-connect">step 3</a>. <a href="https://github.com/keyzerra/9FlowGo/blob/main/DOCKER.md">More about Docker</a>, with Compose, updates and servers.</p>
+<p dir="auto"><strong>macOS:</strong> there is no ready-made program yet. It follows once it has been tried on a Mac. Until then, build it from source as described below.</p>
+<p dir="auto">The installer picks the file for your computer, compares its checksum, and makes <code>9flow-go</code> available in every new terminal. It needs no administrator rights. Later versions can be installed from the menu or the dashboard.</p>
+<details>
+<summary>Download by hand, build from source, or uninstall</summary>
+<p dir="auto"><strong>By hand:</strong> the <a href="https://github.com/keyzerra/9FlowGo/releases/latest">releases</a> hold one program per system, and the same as a smaller <code>.gz</code> to unpack first. On Linux, make it executable with <code>chmod +x</code>. The files are not signed yet, so Windows may warn you.</p>
+<p dir="auto"><strong>From source</strong>, with <a href="https://go.dev/dl/" rel="nofollow">Go</a> 1.27+, <a href="https://nodejs.org/" rel="nofollow">Node.js</a> 22+ and <code>make</code>:</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="git clone https://github.com/keyzerra/9FlowGo.git
+cd 9FlowGo
+make build
+./9flow-go"><pre>git clone https://github.com/keyzerra/9FlowGo.git
+<span class="pl-c1">cd</span> 9FlowGo
+make build
+./9flow-go</pre></div>
+<p dir="auto"><strong>Uninstall:</strong></p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="9flow-go uninstall"><pre>9flow-go uninstall</pre></div>
+<p dir="auto">It stops 9FlowGo, gives your coding tools their own settings back, turns off starting at login, and removes the program. It asks first, and whether to delete your accounts, API keys and history too. The same is in the menu, under <strong>Terminal menu → Settings</strong>.</p>
+</details>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">2. Run</h3><a id="user-content-2-run" class="anchor" aria-label="Permalink: 2. Run" href="#user-content-2-run"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="9flow-go"><pre>9flow-go</pre></div>
+<p dir="auto">There is nothing to set up first. The database and the secrets are created in <code>~/.9flow-go</code> on the first run.</p>
+<p dir="auto">9FlowGo starts and shows a menu. Move with the arrow keys and press Enter:</p>
+<p dir="auto"><a target="_blank" rel="noopener noreferrer" href="https://github.com/keyzerra/9FlowGo/blob/main/docs/images/terminal.gif"><img src="https://raw.githubusercontent.com/keyzerra/9FlowGo/main/docs/images/terminal.gif" width="760" alt="The menu in the terminal: the logo fills with water, then the providers, a search for a new one, combos and CLI tools are opened with the arrow keys" data-animated-image="" style="max-width: 100%;"></a></p>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>Choice</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Open the dashboard</td>
+<td>Opens it in your browser</td>
+</tr>
+<tr>
+<td>Terminal menu</td>
+<td>Providers, API keys, combos, CLI tools and settings without a browser</td>
+</tr>
+<tr>
+<td>Coding tools</td>
+<td>Installs, updates or removes Claude Code, Codex and others</td>
+</tr>
+<tr>
+<td>Hide to the system tray</td>
+<td>Keeps 9FlowGo running after the terminal is closed</td>
+</tr>
+<tr>
+<td>Exit</td>
+<td>Stops 9FlowGo</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto">On a server, or as a service, use <code>9flow-go serve</code>. It runs without the menu and prints the log.</p>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">3. Connect</h3><a id="user-content-3-connect" class="anchor" aria-label="Permalink: 3. Connect" href="#user-content-3-connect"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ol dir="auto">
+<li>Choose <strong>Open the dashboard</strong>, or open <a href="http://127.0.0.1:20128" rel="nofollow">http://127.0.0.1:20128</a>, and sign in with the password <code>123456</code>. It is accepted from this computer only. Change it in <strong>Settings</strong>.</li>
+<li>Connect a provider in <strong>Providers</strong>.</li>
+<li>Create a key in <strong>Endpoint &amp; Key</strong>.</li>
+<li>Set up your tool in <strong>CLI Tools</strong>, which can install it as well, or use the address yourself:</li>
+</ol>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="curl http://127.0.0.1:20128/v1/chat/completions \
+  -H &quot;Authorization: Bearer YOUR_9FLOWGO_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{&quot;model&quot;: &quot;provider/model&quot;, &quot;messages&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Hello&quot;}]}'"><pre>curl http://127.0.0.1:20128/v1/chat/completions \
+  -H <span class="pl-s"><span class="pl-pds">"</span>Authorization: Bearer YOUR_9FLOWGO_KEY<span class="pl-pds">"</span></span> \
+  -H <span class="pl-s"><span class="pl-pds">"</span>Content-Type: application/json<span class="pl-pds">"</span></span> \
+  -d <span class="pl-s"><span class="pl-pds">'</span>{"model": "provider/model", "messages": [{"role": "user", "content": "Hello"}]}<span class="pl-pds">'</span></span></pre></div>
+<details>
+<summary>With the OpenAI SDK for Python</summary>
+<div class="highlight highlight-source-python notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="from openai import OpenAI
+
+client = OpenAI(base_url=&quot;http://127.0.0.1:20128/v1&quot;, api_key=&quot;YOUR_9FLOWGO_KEY&quot;)
+answer = client.chat.completions.create(
+    model=&quot;provider/model&quot;,
+    messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Hello&quot;}],
+)
+print(answer.choices[0].message.content)"><pre><span class="pl-k">from</span> <span class="pl-s1">openai</span> <span class="pl-k">import</span> <span class="pl-v">OpenAI</span>
+
+<span class="pl-s1">client</span> <span class="pl-c1">=</span> <span class="pl-en">OpenAI</span>(<span class="pl-s1">base_url</span><span class="pl-c1">=</span><span class="pl-s">"http://127.0.0.1:20128/v1"</span>, <span class="pl-s1">api_key</span><span class="pl-c1">=</span><span class="pl-s">"YOUR_9FLOWGO_KEY"</span>)
+<span class="pl-s1">answer</span> <span class="pl-c1">=</span> <span class="pl-s1">client</span>.<span class="pl-c1">chat</span>.<span class="pl-c1">completions</span>.<span class="pl-c1">create</span>(
+    <span class="pl-s1">model</span><span class="pl-c1">=</span><span class="pl-s">"provider/model"</span>,
+    <span class="pl-s1">messages</span><span class="pl-c1">=</span>[{<span class="pl-s">"role"</span>: <span class="pl-s">"user"</span>, <span class="pl-s">"content"</span>: <span class="pl-s">"Hello"</span>}],
+)
+<span class="pl-en">print</span>(<span class="pl-s1">answer</span>.<span class="pl-c1">choices</span>[<span class="pl-c1">0</span>].<span class="pl-c1">message</span>.<span class="pl-c1">content</span>)</pre></div>
+</details>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">API</h2><a id="user-content-api" class="anchor" aria-label="Permalink: API" href="#user-content-api"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>Endpoint</th>
+<th>Format</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>POST /v1/chat/completions</code></td>
+<td>OpenAI Chat Completions</td>
+</tr>
+<tr>
+<td><code>POST /v1/responses</code></td>
+<td>OpenAI Responses</td>
+</tr>
+<tr>
+<td><code>POST /v1/messages</code></td>
+<td>Anthropic Messages</td>
+</tr>
+<tr>
+<td><code>POST /v1beta/models/{model}:generateContent</code></td>
+<td>Google Gemini</td>
+</tr>
+<tr>
+<td><code>POST /v1/embeddings</code>, <code>/v1/images/generations</code>, <code>/v1/audio/speech</code>, <code>/v1/audio/transcriptions</code></td>
+<td>OpenAI media</td>
+</tr>
+<tr>
+<td><code>POST /v1/search</code>, <code>/v1/web/fetch</code></td>
+<td>Web search and fetch</td>
+</tr>
+<tr>
+<td><code>GET /v1/models</code></td>
+<td>Models you can use</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Configuration</h2><a id="user-content-configuration" class="anchor" aria-label="Permalink: Configuration" href="#user-content-configuration"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Default</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PORT</code></td>
+<td><code>20128</code></td>
+<td>Port to listen on</td>
+</tr>
+<tr>
+<td><code>HOSTNAME</code></td>
+<td><code>127.0.0.1</code></td>
+<td>Address to listen on. The computer's own name is ignored, because some shells set it</td>
+</tr>
+<tr>
+<td><code>DATA_DIR</code></td>
+<td><code>~/.9flow-go</code></td>
+<td>Where the database is kept</td>
+</tr>
+<tr>
+<td><code>INITIAL_PASSWORD</code></td>
+<td><code>123456</code></td>
+<td>Dashboard password until you change it</td>
+</tr>
+<tr>
+<td><code>API_KEY_SECRET</code></td>
+<td>created on the first run</td>
+<td>Makes the API keys given to your apps hard to guess</td>
+</tr>
+<tr>
+<td><code>LOG_LEVEL</code></td>
+<td><code>info</code></td>
+<td><code>debug</code> logs every request</td>
+</tr>
+<tr>
+<td><code>FLOWGO_NO_ANIMATION</code></td>
+<td></td>
+<td>Any value turns off everything that moves in the terminal</td>
+</tr>
+<tr>
+<td><code>UPDATE_CHECK_URL</code></td>
+<td>GitHub releases</td>
+<td><code>off</code> stops the check for new versions</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto">Everything else is set in the dashboard. The <a href="https://github.com/keyzerra/9FlowGo/blob/main/docs/referensi.md">technical reference</a> (in Indonesian) lists every variable and API route.</p>
+<details>
+<summary>Commands</summary>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>9flow-go</code></td>
+<td>Start 9FlowGo and show the menu</td>
+</tr>
+<tr>
+<td><code>9flow-go serve</code></td>
+<td>Run without the menu, for servers and services</td>
+</tr>
+<tr>
+<td><code>9flow-go --port 20200</code></td>
+<td>Use another port</td>
+</tr>
+<tr>
+<td><code>9flow-go tray</code></td>
+<td>Run with a system tray icon</td>
+</tr>
+<tr>
+<td><code>9flow-go menu</code></td>
+<td>Manage a running gateway from the terminal</td>
+</tr>
+<tr>
+<td><code>9flow-go connect &lt;url&gt;</code></td>
+<td>Point the coding tools on this computer at a 9FlowGo server</td>
+</tr>
+<tr>
+<td><code>9flow-go reset-password</code></td>
+<td>Go back to the first dashboard password</td>
+</tr>
+<tr>
+<td><code>9flow-go import-9router</code></td>
+<td>Bring your data from 9Router</td>
+</tr>
+<tr>
+<td><code>9flow-go tools</code></td>
+<td>Install, update or remove coding tools from a menu, or with <code>tools install claude</code>, <code>tools update</code>, <code>tools remove claude</code></td>
+</tr>
+<tr>
+<td><code>9flow-go doctor</code></td>
+<td>Look for problems with accounts, combos, coding tools and the connection, and say what to do about them. It changes nothing</td>
+</tr>
+<tr>
+<td><code>9flow-go uninstall</code></td>
+<td>Take 9FlowGo off this computer</td>
+</tr>
+<tr>
+<td><code>9flow-go --help</code></td>
+<td>Every command</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+</details>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">Moving from 9Router</h3><a id="user-content-moving-from-9router" class="anchor" aria-label="Permalink: Moving from 9Router" href="#user-content-moving-from-9router"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="9flow-go import-9router"><pre>9flow-go import-9router</pre></div>
+<p dir="auto">Your accounts, combos, keys and usage history are copied, and 9Router keeps its own data. Backup files can be restored in both applications.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Security and privacy</h2><a id="user-content-security-and-privacy" class="anchor" aria-label="Permalink: Security and privacy" href="#user-content-security-and-privacy"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li>9FlowGo runs on your computer and listens on <code>127.0.0.1</code> only, unless you change <code>HOSTNAME</code> or turn on a tunnel.</li>
+<li>Requests go to the providers you connect. Their terms and privacy policies apply, and some do not allow their accounts to be used through other apps. Check them first.</li>
+<li>About once an hour while it is used, 9FlowGo asks GitHub for the newest version number. Nothing about you is sent, and an update is installed only when you choose it. <code>UPDATE_CHECK_URL=off</code> turns this off.</li>
+<li>The database and backup files hold provider credentials in plain text. Keep them private.</li>
+<li>Found a security problem? Please report it <a href="https://github.com/keyzerra/9FlowGo/security/advisories/new">privately</a>, not in a public issue.</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">FAQ</h2><a id="user-content-faq" class="anchor" aria-label="Permalink: FAQ" href="#user-content-faq"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">Is 9FlowGo an alternative to 9Router?</h3><a id="user-content-is-9flowgo-an-alternative-to-9router" class="anchor" aria-label="Permalink: Is 9FlowGo an alternative to 9Router?" href="#user-content-is-9flowgo-an-alternative-to-9router"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Yes. It is a rewrite of 9Router in Go, with a dashboard that started from the same one. It needs no Node.js, uses less memory, and handles more requests at once (<a href="https://github.com/keyzerra/9FlowGo/blob/main/docs/benchmark.md">benchmark</a>). <code>9flow-go import-9router</code> brings your accounts, combos and keys along. 9Router is older, has a much larger community, and already runs on macOS.</p>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">How do I use Claude Code with GPT, Gemini or DeepSeek models?</h3><a id="user-content-how-do-i-use-claude-code-with-gpt-gemini-or-deepseek-models" class="anchor" aria-label="Permalink: How do I use Claude Code with GPT, Gemini or DeepSeek models?" href="#user-content-how-do-i-use-claude-code-with-gpt-gemini-or-deepseek-models"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Connect the provider in <strong>Providers</strong>, open <strong>CLI Tools → Claude Code</strong>, choose a model for each Claude tier, and press <strong>Apply</strong>. 9FlowGo translates between the Anthropic format and the provider's own. Codex, Cline and the other tools work the same way.</p>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">What happens when an account reaches its limit?</h3><a id="user-content-what-happens-when-an-account-reaches-its-limit" class="anchor" aria-label="Permalink: What happens when an account reaches its limit?" href="#user-content-what-happens-when-an-account-reaches-its-limit"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">9FlowGo tries the next account of that provider. With a combo, it then goes on to the next model, also from another provider. Your tool keeps the same address and key.</p>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">Is it free?</h3><a id="user-content-is-it-free" class="anchor" aria-label="Permalink: Is it free?" href="#user-content-is-it-free"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">9FlowGo is free and open source. The providers set their own prices. Several have a free tier, such as Gemini, OpenRouter, NVIDIA NIM and Cloudflare, with limits that they decide.</p>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">How is it different from OpenRouter?</h3><a id="user-content-how-is-it-different-from-openrouter" class="anchor" aria-label="Permalink: How is it different from OpenRouter?" href="#user-content-how-is-it-different-from-openrouter"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">OpenRouter is an online service with its own billing. 9FlowGo runs on your computer or server, and uses the accounts and keys you already have. OpenRouter can be one of them.</p>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">Can I run it on a server for a team?</h3><a id="user-content-can-i-run-it-on-a-server-for-a-team" class="anchor" aria-label="Permalink: Can I run it on a server for a team?" href="#user-content-can-i-run-it-on-a-server-for-a-team"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Yes, with <code>9flow-go serve</code> or <a href="https://github.com/keyzerra/9FlowGo/blob/main/DOCKER.md">Docker</a>. Give each person an API key with its own models and budget, and protect the dashboard with a password, OIDC or SAML. If you allow it, they can sign in with their key to see its usage, limits and models, and nothing else.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Development</h2><a id="user-content-development" class="anchor" aria-label="Permalink: Development" href="#user-content-development"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="go test ./...             # backend tests
+go run ./cmd/9flow-go     # backend on :20128
+make dev-ui               # dashboard with live reload on :20127, beside the backend
+make build                # dashboard and binary"><pre>go <span class="pl-c1">test</span> ./...             <span class="pl-c"><span class="pl-c">#</span> backend tests</span>
+go run ./cmd/9flow-go     <span class="pl-c"><span class="pl-c">#</span> backend on :20128</span>
+make dev-ui               <span class="pl-c"><span class="pl-c">#</span> dashboard with live reload on :20127, beside the backend</span>
+make build                <span class="pl-c"><span class="pl-c">#</span> dashboard and binary</span></pre></div>
+<p dir="auto">To publish a version, set it in <code>web-ui/package.json</code>, describe it in <code>CHANGELOG.md</code>, and push a tag such as <code>v0.2.0</code>. GitHub Actions builds the programs for Linux and Windows, installs and uses them there, and publishes them only if everything works. <code>v0.2.0-rc1</code> makes a trial release that nobody is offered as an update.</p>
+<p dir="auto"><code>.github/scripts/check.py</code> is that check. It also runs for every change on <code>main</code>. What only a person can judge is listed in <a href="https://github.com/keyzerra/9FlowGo/blob/main/docs/pengujian.md">docs/pengujian.md</a> (in Indonesian).</p>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>Folder</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cmd/9flow-go</code></td>
+<td>The program and its commands</td>
+</tr>
+<tr>
+<td><code>internal/domain</code>, <code>internal/application</code></td>
+<td>Routing rules and use cases</td>
+</tr>
+<tr>
+<td><code>internal/adapter</code></td>
+<td>HTTP API, providers, translators, SQLite</td>
+</tr>
+<tr>
+<td><code>web-ui</code></td>
+<td>The dashboard (Next.js, exported and embedded in the binary)</td>
+</tr>
+<tr>
+<td><code>bench</code></td>
+<td>The benchmark against 9Router</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto">Something does not work? <code>9flow-go doctor</code> looks for the cause; its report leaves out keys and most of each e-mail address, so you can put it in an issue. Bug reports, ideas and pull requests are welcome in <a href="https://github.com/keyzerra/9FlowGo/issues">Issues</a>. For a larger change, please open an issue first.</p>
+<p dir="auto">Tool configurations written by 9FlowGo use the key <code>9flowgo</code>. Settings made with 9Router (key <code>9router</code>) are still recognised, and move to the new name on the next Apply.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Support</h2><a id="user-content-support" class="anchor" aria-label="Permalink: Support" href="#user-content-support"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">If 9FlowGo helps your work, you can support its development on <a href="https://saweria.co/keyzerra" rel="nofollow">Saweria</a>, or give the repository a star.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Credits and license</h2><a id="user-content-credits-and-license" class="anchor" aria-label="Permalink: Credits and license" href="#user-content-credits-and-license"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">9FlowGo is based on <a href="https://github.com/decolua/9router">9Router</a> by decolua and contributors, and its dashboard started from theirs. It is a separate project and is not affiliated with 9Router or with any provider.</p>
+<p dir="auto">Released under the <a href="https://github.com/keyzerra/9FlowGo/blob/main/LICENSE">MIT License</a>. The 9Router license is in <a href="https://github.com/keyzerra/9FlowGo/blob/main/LICENSE-9ROUTER">LICENSE-9ROUTER</a>, and what comes from it is stated in <a href="https://github.com/keyzerra/9FlowGo/blob/main/NOTICE">NOTICE</a>.</p>
+<div align="center" dir="auto">
+<br>
+<a target="_blank" rel="noopener noreferrer" href="https://github.com/keyzerra/9FlowGo/blob/main/docs/images/9flow-go.gif"><img src="https://raw.githubusercontent.com/keyzerra/9FlowGo/main/docs/images/9flow-go.gif" width="620" alt="9FLOW-GO in block letters, filling with water" data-animated-image="" style="max-width: 100%;"></a>
+<p dir="auto">Made with ❤️ by <a href="https://keyzerra.com" rel="nofollow">Keyzerra</a></p>
+</div>

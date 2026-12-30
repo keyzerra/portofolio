@@ -139,6 +139,11 @@ export default function ProjectPage({ lang, project }: { lang: Lang; project: Pr
                   <Icon name="external" />
                   {t.live}
                 </a>
+              ) : project.download ? (
+                <a className="repo__primary" href={project.download} target="_blank" rel="noopener noreferrer">
+                  <Icon name="external" />
+                  {t.download}
+                </a>
               ) : (
                 <span className="repo__primary" aria-disabled="true">
                   {t.notLive}

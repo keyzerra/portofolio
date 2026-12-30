@@ -11,6 +11,8 @@ export type Project = {
   /** share of the codebase per language, like GitHub's language bar (sums to 100) */
   languages: { name: string; percent: number }[];
   href?: string;
+  /** for apps people download instead of visit: the button links here when there is no href */
+  download?: string;
   repo?: string;
   image?: string;
   /** placeholder or unfinished: still shown, but its page is noindex and left out of the sitemap */
@@ -19,6 +21,7 @@ export type Project = {
 
 /** files the stack names map to in public/tech */
 export const techIcon: Record<string, string> = {
+  Go: "go",
   "Next.js": "nextdotjs",
   TypeScript: "typescript",
   JavaScript: "javascript",
@@ -48,6 +51,27 @@ const GH = "https://github.com/keyzakyy-dev";
 
 // Order is the order on the home page: the first four show, the rest sit behind "Load more".
 export const projects: Project[] = [
+  {
+    slug: "9flowgo",
+    image: "/projects/9flowgo.webp",
+    title: "9FlowGo",
+    year: "2026",
+    role: { en: "Creator & maintainer", id: "Pembuat & pengelola" },
+    summary: {
+      en: "A self-hosted AI gateway in one Go binary, rewritten from 9Router: one address for 90+ providers, with automatic fallback.",
+      id: "Gateway AI self-hosted dalam satu binary Go, ditulis ulang dari 9Router: satu alamat untuk 90+ provider, dengan fallback otomatis.",
+    },
+    stack: ["Go", "Next.js", "React", "JavaScript", "Tailwind CSS", "SQLite", "Docker"],
+    languages: [
+      { name: "Go", percent: 61.6 },
+      { name: "JavaScript", percent: 34.6 },
+      { name: "CSS", percent: 3.5 },
+      { name: "Other", percent: 0.3 },
+    ],
+    download: "https://github.com/keyzerra/9FlowGo/releases/latest",
+    // lives under the keyzerra account, unlike the older projects in GH
+    repo: "https://github.com/keyzerra/9FlowGo",
+  },
   {
     slug: "keyrouter",
     image: "/projects/keyrouter.webp",

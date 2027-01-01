@@ -227,12 +227,12 @@ export const profile: Profile = {
       id: "Saya Sayyid Dzaky Farhan, AI fullstack developer asal Garut, Jawa Barat, yang berkarya dengan nama Keyzerra. Saat ini saya kuliah Teknik Informatika di Institut Teknologi Garut (angkatan 2024), dan mulai membangun web sejak semester pertama.",
     },
     {
-      en: "What pulls me in most is UI design and motion: how a layout feels, and how an interface answers when you touch it. HTML, CSS and JavaScript are my home ground. Frameworks like React and Next.js I'm still growing into, and I happily use AI as a pair to get there faster.",
-      id: "Yang paling saya sukai adalah desain UI dan animasi: bagaimana sebuah tampilan terasa, dan bagaimana antarmuka merespons saat disentuh. HTML, CSS, dan JavaScript adalah dasar yang saya kuasai. Framework seperti React dan Next.js masih terus saya pelajari, dan saya tidak ragu memakai AI sebagai rekan kerja supaya lebih cepat sampai.",
+      en: "What pulls me in most is the layer between the tools and the models: gateways, routing, fallback, and keys that never leak. Go, SQLite and Docker are my home ground. Frameworks like React and Next.js I'm still growing into, and UI is where I always come back.",
+      id: "Yang paling saya sukai adalah lapisan antara alat dan model: gateway, routing, fallback, dan kunci yang tidak bocor. Go, SQLite, dan Docker adalah dasar yang saya kuasai. Framework seperti React dan Next.js masih terus saya pelajari, dan UI adalah tempat saya selalu pulang.",
     },
     {
-      en: "Keyzerra started as a name that felt deeply personal and grew into the brand I build under. Right now I'm open to freelance work: landing pages, portfolios and small sites that need to look considered and move well.",
-      id: "Keyzerra awalnya hanya nama yang terasa sangat pribadi, lalu tumbuh menjadi brand tempat saya berkarya. Saat ini saya menerima proyek freelance: landing page, portofolio, dan website kecil yang perlu terlihat matang dan bergerak dengan baik.",
+      en: "Keyzerra started as a name that felt deeply personal and grew into the brand I build under. Right now I'm open to freelance work: AI-powered products, integrations and gateways, and the sites that present them.",
+      id: "Keyzerra awalnya hanya nama yang terasa sangat pribadi, lalu tumbuh menjadi brand tempat saya berkarya. Saat ini saya menerima proyek freelance: produk bertenaga AI, integrasi dan gateway, serta situs yang menampilkan semuanya.",
     },
   ],
   facts: [

@@ -15,9 +15,9 @@ const en = {
   theme: { toLight: "Switch to light mode", toDark: "Switch to dark mode", toggle: "Toggle color theme" },
   backToTop: "Back to top",
   hero: {
-    titleA: "Interfaces that feel",
+    titleA: "AI that feels",
     titleB: "fast and considered.",
-    lede: "I build web interfaces where typography, motion, and performance are treated as one decision. Selected work below.",
+    lede: "AI products built end to end: interfaces where typography and motion are one decision, on infrastructure that holds up. Selected work below.",
     cta: "View selected work",
   },
   about: {
@@ -76,9 +76,9 @@ const id: typeof en = {
   theme: { toLight: "Ganti ke mode terang", toDark: "Ganti ke mode gelap", toggle: "Ganti tema warna" },
   backToTop: "Kembali ke atas",
   hero: {
-    titleA: "Antarmuka yang terasa",
+    titleA: "AI yang terasa",
     titleB: "cepat dan matang.",
-    lede: "Saya membangun antarmuka web yang memperlakukan tipografi, gerak, dan performa sebagai satu keputusan. Karya pilihan ada di bawah.",
+    lede: "Produk AI yang dibangun dari ujung ke ujung: antarmuka yang memperlakukan tipografi dan gerak sebagai satu keputusan, di atas fondasi yang tetap andal. Karya pilihan ada di bawah.",
     cta: "Lihat karya pilihan",
   },
   about: {

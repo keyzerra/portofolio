@@ -5,9 +5,9 @@
   <img src=".github/readme/logo-light.svg" alt="Keyzerra" width="260">
 </picture>
 
-<h3>Interfaces that feel fast and considered.</h3>
+<h3>AI that feels fast and considered.</h3>
 
-The personal portfolio of **Sayyid Dzaky Farhan**, a frontend developer from Garut, Indonesia,<br>
+The personal portfolio of **Sayyid Dzaky Farhan**, an AI fullstack developer from Garut, Indonesia,<br>
 working under the name Keyzerra. Bilingual, light and dark, and fully static.
 
 ![Next.js 16](https://img.shields.io/badge/Next.js-16-1D3C3A?style=flat-square&logo=nextdotjs&logoColor=E8E6DC)

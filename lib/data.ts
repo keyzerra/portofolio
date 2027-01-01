@@ -176,17 +176,22 @@ export type Tech = {
   level: number;
 };
 
-// Honest self-rating: the web platform is solid, frameworks are still being learned.
+// Honest self-rating: the web platform is solid, the backend and AI glue is real but still early.
 export const stack: Tech[] = [
   { name: "HTML", icon: "html5", level: 92 },
   { name: "CSS", icon: "css", level: 90 },
   { name: "JavaScript", icon: "javascript", level: 82 },
   { name: "Figma", icon: "figma", level: 65 },
   { name: "Git", icon: "git", level: 60 },
+  { name: "Go", icon: "go", level: 55 },
+  { name: "SQLite", icon: "sqlite", level: 45 },
   { name: "React", icon: "react", level: 45 },
   { name: "Next.js", icon: "nextdotjs", level: 40 },
   { name: "Vite", icon: "vite", level: 40 },
+  { name: "Docker", icon: "docker", level: 38 },
   { name: "TypeScript", icon: "typescript", level: 35 },
+  { name: "Prisma", icon: "prisma", level: 32 },
+  { name: "MySQL", icon: "mysql", level: 28 },
 ];
 
 export type Profile = {
@@ -214,12 +219,12 @@ export type Profile = {
 export const profile: Profile = {
   name: "Keyzerra",
   fullName: "Sayyid Dzaky Farhan",
-  role: { en: "Frontend Developer", id: "Frontend Developer" },
+  role: { en: "AI Fullstack Developer", id: "AI Fullstack Developer" },
   photo: "/images/profile.webp",
   bio: [
     {
-      en: "I'm Sayyid Dzaky Farhan, a frontend developer from Garut, West Java, working under the name Keyzerra. I study Informatics Engineering at Institut Teknologi Garut (class of 2024), and I've been building for the web since my first semester.",
-      id: "Saya Sayyid Dzaky Farhan, frontend developer asal Garut, Jawa Barat, yang berkarya dengan nama Keyzerra. Saat ini saya kuliah Teknik Informatika di Institut Teknologi Garut (angkatan 2024), dan mulai membangun web sejak semester pertama.",
+      en: "I'm Sayyid Dzaky Farhan, an AI fullstack developer from Garut, West Java, working under the name Keyzerra. I study Informatics Engineering at Institut Teknologi Garut (class of 2024), and I've been building for the web since my first semester.",
+      id: "Saya Sayyid Dzaky Farhan, AI fullstack developer asal Garut, Jawa Barat, yang berkarya dengan nama Keyzerra. Saat ini saya kuliah Teknik Informatika di Institut Teknologi Garut (angkatan 2024), dan mulai membangun web sejak semester pertama.",
     },
     {
       en: "What pulls me in most is UI design and motion: how a layout feels, and how an interface answers when you touch it. HTML, CSS and JavaScript are my home ground. Frameworks like React and Next.js I'm still growing into, and I happily use AI as a pair to get there faster.",

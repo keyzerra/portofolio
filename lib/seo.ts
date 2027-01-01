@@ -9,15 +9,15 @@ const path: Record<Lang, string> = { en: "/", id: "/id/" };
 
 const copy: Record<Lang, { title: string; description: string; ogDescription: string; locale: string }> = {
   en: {
-    title: "Keyzerra | Frontend Developer",
-    description: `${profile.fullName} (Keyzerra), frontend developer from Garut, Indonesia, focused on UI design and web animation. Open for freelance work.`,
-    ogDescription: "Fast, considered interfaces. Selected work, stack, and contact.",
+    title: "Keyzerra | AI Fullstack Developer",
+    description: `${profile.fullName} (Keyzerra), AI fullstack developer from Garut, Indonesia, building end-to-end AI-powered products. Open for freelance work.`,
+    ogDescription: "Fast, considered AI. Selected work, stack, and contact.",
     locale: "en_US",
   },
   id: {
-    title: "Keyzerra | Frontend Developer",
-    description: `${profile.fullName} (Keyzerra), frontend developer asal Garut yang fokus pada desain UI dan animasi web. Terbuka untuk proyek freelance.`,
-    ogDescription: "Antarmuka yang cepat dan matang. Karya pilihan, teknologi, dan kontak.",
+    title: "Keyzerra | AI Fullstack Developer",
+    description: `${profile.fullName} (Keyzerra), AI fullstack developer asal Garut yang membangun produk bertenaga AI dari ujung ke ujung. Terbuka untuk proyek freelance.`,
+    ogDescription: "AI yang cepat dan matang. Karya pilihan, teknologi, dan kontak.",
     locale: "id_ID",
   },
 };
@@ -33,7 +33,7 @@ export function pageMetadata(lang: Lang): Metadata {
     applicationName: "Keyzerra",
     authors: [{ name: profile.fullName, url: SITE_URL }],
     creator: profile.fullName,
-    keywords: ["Keyzerra", profile.fullName, "frontend developer", "UI design", "web animation", "freelance", "Garut", "Institut Teknologi Garut"],
+    keywords: ["Keyzerra", profile.fullName, "AI Fullstack Developer", "UI design", "web animation", "freelance", "Garut", "Institut Teknologi Garut"],
     alternates: {
       canonical: path[lang],
       languages: { en: path.en, id: path.id, "x-default": path.en },
